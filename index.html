@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeartNotes Wrapper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="icon.jpeg" type="image/x-icon">
+</head>
+<body>
+<header class="top"><img src="logo.jpg" alt="HeartNotes logo"><div><h1>HEARTNOTES WRAPPER</h1><p class="tag-line">Express your thoughts through music</p></div></header>
+<main class="layout">
+  <section class="preview" aria-label="Preview">
+    <div id="frame"><div id="stage">
+      <article id="card" class="card">
+        <img class="cbg" src="bg.png" alt="">
+        <div class="head">
+          <div id="avatar" class="avatar"></div>
+          <div class="ht"><h2>HEARTNOTES WRAPPER</h2><p>Express your thoughts through music</p><span id="cIg" class="ig"></span></div>
+        </div>
+        <div class="grid">
+          <div class="tile lime" id="cClip"></div>
+          <div class="tile pink" id="cMood"></div>
+          <div class="tile lilac" id="cWho"></div>
+        </div>
+        <div class="tile blue" id="cMsg"></div>
+        <h3 class="eb">EMOTIONS BREAKDOWN</h3>
+        <div id="cBar" class="bar"></div>
+        <div id="cLegend" class="legend"></div>
+        <div class="foot"><span><img src="logo.jpg" alt="">Made with HeartNotes</span><small>KEEP FEELING. ✦</small></div>
+      </article>
+    </div></div>
+    <button id="dl" class="dl" aria-label="Download as PNG"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span>Download PNG</span></button>
+  </section>
+
+  <section class="editor">
+    <h2>HEARTNOTES EDITOR</h2><p class="sub">Create your own heartnotes wrapper. Fill in each block and watch the card update.</p>
+
+    <div class="blk"><label class="lb">Profile</label>
+      <div class="row"><button id="upBtn" class="btn wide">upload image</button><button id="upRm" class="btn" hidden>remove</button></div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <input id="ig" class="in" style="margin-top:12px" placeholder="Your Instagram username" aria-label="Instagram username" autocomplete="off" maxlength="31">
+      <p id="igMsg" class="hint"></p>
+    </div>
+
+    <div class="blk"><label class="lb" for="q">Express your emotions through music</label>
+      <input id="q" class="in" type="search" placeholder="Search for music (song or artist)" autocomplete="off">
+      <div id="results" class="results" aria-live="polite"></div>
+      <div id="lyricsBox" class="lyrics" hidden>
+        <div id="lyHead" class="lyhead"></div>
+        <div id="lyLines" class="lylines"></div>
+        <div class="row"><button id="clipSave" class="btn solid" disabled>Save selected lines</button><button id="clipClear" class="btn">Clear</button></div>
+        <p class="hint">Tap a line to select it. Shift-click to select a range.</p>
+      </div>
+      <div id="clips"></div>
+    </div>
+
+    <div class="blk"><label class="lb">What am I feeling?</label>
+      <p class="hint" style="margin:-6px 0 12px">Pick up to 5 moods. Your emotions breakdown is built from them, 20% each.</p>
+      <div id="moodPick" class="picker"></div>
+    </div>
+
+    <div class="blk"><label class="lb" for="who">For whom?</label>
+      <input id="who" class="in" maxlength="30" placeholder="Who are you dedicating this song to?">
+    </div>
+
+    <div class="blk"><label class="lb" for="msg">Message</label>
+      <textarea id="msg" class="in" rows="5" maxlength="250" placeholder="Say what the song can't."></textarea>
+      <div class="row between"><button id="msgClr" class="btn">clear</button><span id="msgCt" class="hint">0/250</span></div>
+    </div>
+    <p class="hint credit">Lyrics are provided by the lyrics.ovh service and belong to their rights holders. Save only short excerpts for personal expression.</p>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
